@@ -1,4 +1,8 @@
-# Mon calendrier de l’Avent 2026 — v0.140-261128
+# Mon calendrier de l’Avent 2026 — v0.141-261128
+
+## v0.141-261128 — Marge de reliure au pli
+
+Ajout de 5 mm de marge intérieure supplémentaire sur les bords du pli pour le livret à agrafer. La règle s’applique à l’impression du livret depuis le site et aux deux PDF A5 compacts. Le contenu est décalé vers la marge extérieure ; l’imposition, l’ordre des pages et les marges extérieures restent conservés.
 
 ## v0.140-261128 — QR code d’accès au site sur la page 2
 
