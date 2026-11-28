@@ -1,4 +1,8 @@
-# Mon calendrier de l’Avent 2026 — v0.139-261128
+# Mon calendrier de l’Avent 2026 — v0.140-261128
+
+## v0.140-261128 — QR code d’accès au site sur la page 2
+
+Ajout en bas de la page 2 d’un QR code direct vers le site du calendrier, sous le jeu de l’étoile du berger. Le code est accompagné d’un intitulé et d’un lien cliquable ; dimension d’impression CSS 72 × 72 px.
 
 ## v0.139-261128 — Chaîne Théotopia Kids sur la page 3
 
