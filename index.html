@@ -455,6 +455,11 @@ body[data-presentation="child"] .film-card h3{font-family:'Trebuchet MS',sans-se
 .playlist-film-page .film-grid-five .film-card p{font-size:6.7px;line-height:1.12;margin-bottom:1px}
 .playlist-film-page .film-grid-five .film-card .film-platforms{font-size:6px;line-height:1.08;padding-top:2px}
 .playlist-film-page .film-grid-five .film-card .film-trailer{font-size:6px;line-height:1.08;margin-top:1px}
+.playlist-film-page .theotopia-recommendation{display:flex;justify-content:flex-end;flex:0 0 auto;margin:0 0 3px}
+.playlist-film-page .theotopia-link{display:flex;align-items:center;gap:5px;max-width:250px;padding:2px 5px;border:1px solid #d8c9ad;border-radius:5px;background:#fffefa;color:#234f43;text-decoration:none;font:6.5px/1.15 system-ui,sans-serif}
+.playlist-film-page .theotopia-link .qr-image{width:64px;height:64px;flex:0 0 64px;background:white}
+.playlist-film-page .theotopia-link strong,.playlist-film-page .theotopia-link span{display:block}
+.playlist-film-page .theotopia-link strong{font-size:7px}
 
 .printing-panel{max-width:1280px;margin:0 auto;padding:28px clamp(14px,3vw,36px) 40px}
 .printing-panel h2,.printing-card h3{font:normal 25px Georgia,serif;color:var(--green);margin:0}
@@ -476,7 +481,7 @@ body[data-presentation="child"] .film-card h3{font-family:'Trebuchet MS',sans-se
 @media(max-width:650px){.printing-pdf-preview{height:70vh;min-height:420px}}
 </style></head>
 <body>
-<header class="top"><div class="brand"><svg viewBox="0 0 50 60" aria-hidden="true"><path d="M25 2 30 17 46 18 34 28 38 44 25 35 12 44 16 28 4 18 20 17Z" fill="none" stroke="#ab8146" stroke-width="1.5"/><path d="M11 54Q25 40 39 54" fill="none" stroke="#234f43" stroke-width="2"/></svg><div><div class="eyebrow">Mon petit chemin vers Noël</div><h1>Le calendrier de l’Avent</h1><span class="version">2026 · v0.138-261128</span></div></div><div class="top-actions"><button id="help-open">Mode d’emploi</button><button id="export">Exporter le HTML</button><button class="primary" id="print">Imprimer le livret</button><button id="print-reading">PDF dans l’ordre des pages</button></div></header>
+<header class="top"><div class="brand"><svg viewBox="0 0 50 60" aria-hidden="true"><path d="M25 2 30 17 46 18 34 28 38 44 25 35 12 44 16 28 4 18 20 17Z" fill="none" stroke="#ab8146" stroke-width="1.5"/><path d="M11 54Q25 40 39 54" fill="none" stroke="#234f43" stroke-width="2"/></svg><div><div class="eyebrow">Mon petit chemin vers Noël</div><h1>Le calendrier de l’Avent</h1><span class="version">2026 · v0.139-261128</span></div></div><div class="top-actions"><button id="help-open">Mode d’emploi</button><button id="export">Exporter le HTML</button><button class="primary" id="print">Imprimer le livret</button><button id="print-reading">PDF dans l’ordre des pages</button></div></header>
 <div class="document-navigation"><nav class="document-tabs" role="tablist" aria-label="Choisir le document à prévisualiser">
 <button id="tab-booklet" role="tab" data-tab="booklet" aria-selected="true" aria-controls="panel-booklet">Livret</button>
 <button id="tab-condensed" role="tab" data-tab="condensed" aria-selected="false" aria-controls="panel-condensed" tabindex="-1">À colorier</button>
@@ -2040,7 +2045,7 @@ function filmCover(f){return `<img class="film-cover" src="${ASSETS[f.asset]}" a
 function filmRecommendationPage(){
  const cards=FILM_RECOMMENDATIONS.map(f=>`<article class="film-card">${filmCover(f)}<div><h3>${esc(f.title)}</h3><p class="film-detail">${esc(f.detail)}</p><p>${esc(f.note)}</p>${f.trailer?link(f.trailer,f.trailerLabel,'film-trailer'):''}</div>${f.platforms?`<p class="film-platforms"><b>Disponibilité en France :</b> ${f.availabilityUrl?link(f.availabilityUrl,esc(f.platforms),'film-availability'):esc(f.platforms)}${f.additionalAvailabilityUrl?`<br>${link(f.additionalAvailabilityUrl,esc(f.additionalAvailabilityLabel),'film-availability')}`:''}</p>`:''}</article>`).join('');
  const filmGridClass=FILM_RECOMMENDATIONS.length>4?'film-grid film-grid-five':'film-grid';
- return `<section class="film-recommendations"><h2>Films de Noël en famille</h2><p style="font:6px/1.05 system-ui,sans-serif;margin:0 0 2px;color:#665d50">Disponibilités relevées le 28 novembre 2026 ; les offres peuvent évoluer.</p><div class="${filmGridClass}">${cards}</div></section>`;
+ return `<section class="film-recommendations"><h2>Films de Noël en famille</h2><p style="font:6px/1.05 system-ui,sans-serif;margin:0 0 2px;color:#665d50">Disponibilités relevées le 28 novembre 2026 ; les offres peuvent évoluer.</p><div class="theotopia-recommendation"><a href="https://www.youtube.com/@theotopia-kids" class="theotopia-link" data-qr="playlist" target="_blank" rel="noopener noreferrer"><strong>À découvrir aussi : la chaîne du frère Paul-Adrien · Théotopia Kids</strong><span>Scanne le QR code ou ouvre la chaîne YouTube.</span></a></div><div class="${filmGridClass}">${cards}</div></section>`;
 }
 function buildCompactBook(){
  add('Couverture',`<div class="cover"><div class="kicker">En route vers Noël · 2026</div><h2>Mon carnet<br>de l’Avent</h2><p>Une page par jour pour lire,<br>écouter et colorier</p>${art('jesse','L’arbre de Jessé à colorier')}<div class="name">Ce carnet appartient à :</div></div>`,'cover-page');
@@ -4382,7 +4387,7 @@ function creativePage(el,p){
 }
 
 'use strict';
-const VERSION = 'v0.138-261128';
+const VERSION = 'v0.139-261128';
 const STORAGE_KEY = 'avent-2026-livret-compact-v20:'+location.pathname;
 const PREVIOUS_STORAGE_KEY = 'avent-2026-livret-compact-v19:'+location.pathname;
 const LEGACY_STORAGE_KEY = 'avent-2026-livret-compact-v18:'+location.pathname;

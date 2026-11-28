@@ -1,4 +1,8 @@
-# Mon calendrier de l’Avent 2026 — v0.138-261128
+# Mon calendrier de l’Avent 2026 — v0.139-261128
+
+## v0.139-261128 — Chaîne Théotopia Kids sur la page 3
+
+Ajout d’une recommandation « À découvrir aussi » pour la chaîne YouTube Théotopia Kids proposée par le frère Paul-Adrien. La page 3 contient un QR code généré vers `https://www.youtube.com/@theotopia-kids` et un lien cliquable vers cette chaîne. La carte est intégrée à la page des films de Noël en famille.
 
 ## v0.138-261128 — Liens PDF à jour dans « À imprimer »
 
