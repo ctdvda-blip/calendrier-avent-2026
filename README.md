@@ -1,4 +1,8 @@
-# Mon calendrier de l’Avent 2026 — v0.137-261128
+# Mon calendrier de l’Avent 2026 — v0.138-261128
+
+## v0.138-261128 — Liens PDF à jour dans « À imprimer »
+
+Les liens d’aperçu, de téléchargement et les aperçus intégrés des deux PDF A5 compacts portent maintenant un paramètre `v=0138`, afin d’éviter l’utilisation d’anciens fichiers mis en cache. Les noms ciblent les PDFs A5 compact imposé A4 paysage et en ordre du livret. Version interface : v0.138-261128.
 
 ## v0.137-261128 — Une journée par page A5 compacte
 
